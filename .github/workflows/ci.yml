@@ -1,0 +1,19 @@
+name: Go CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+      - run: go vet ./...
+      - run: go test -race -v ./...
+      - run: go build -o prompt-eval ./cmd/prompt-eval
+      - run: ./prompt-eval -suite examples/evals.json -html report.html -md summary.md

@@ -1,0 +1,53 @@
+{
+  "name": "AI Support & Structured Extraction Suite",
+  "description": "Compare LLM reliability, JSON adherence, latency, and token cost across providers.",
+  "min_pass_rate": 80.0,
+  "default_system": "You are a concise, accurate engineering assistant. Follow formatting rules strictly.",
+  "providers": [
+    {
+      "name": "mock-flash",
+      "type": "mock",
+      "model": "mock-flash-v1",
+      "cost_in_per_1m": 0.15,
+      "cost_out_per_1m": 0.60
+    },
+    {
+      "name": "mock-pro",
+      "type": "mock",
+      "model": "mock-pro-v1",
+      "cost_in_per_1m": 2.50,
+      "cost_out_per_1m": 10.00
+    }
+  ],
+  "cases": [
+    {
+      "id": "json-extraction",
+      "prompt": "Return a JSON object with keys status, language, and score for Go.",
+      "tags": ["json", "extraction"],
+      "assertions": [
+        { "type": "json_valid", "weight": 2 },
+        { "type": "json_keys", "values": ["status", "language", "score"], "weight": 2 },
+        { "type": "max_latency_ms", "max": 2000, "weight": 1 }
+      ]
+    },
+    {
+      "id": "concise-mcp",
+      "prompt": "Explain Model Context Protocol (MCP) in one sentence mentioning tools.",
+      "tags": ["knowledge"],
+      "assertions": [
+        { "type": "contains", "value": "MCP" },
+        { "type": "contains", "value": "tools" },
+        { "type": "not_contains", "value": "As an AI language model" },
+        { "type": "max_tokens", "max": 120 }
+      ]
+    },
+    {
+      "id": "semver-format",
+      "prompt": "Respond with the release version tag v1.2.0 only.",
+      "tags": ["format"],
+      "assertions": [
+        { "type": "regex", "value": "v\\d+\\.\\d+\\.\\d+" }
+      ]
+    }
+  ]
+}
