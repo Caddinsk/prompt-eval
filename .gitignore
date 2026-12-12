@@ -1,5 +1,5 @@
-prompt-eval
-prompt-eval.exe
+/prompt-eval
+/prompt-eval.exe
 dist/
 report.html
 summary.md
